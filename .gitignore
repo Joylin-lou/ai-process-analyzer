@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Claude Code
+.claude/
+
+# Generated Outputs (user's analysis results - should not be part of the template repo)
+*.xlsx
+*.pdf
+!templates/template_analysis.xlsx
+!templates/template_report.pdf
+!templates/*.xlsx
+!templates/*.pdf
+
+# Temp / Log
+*.log
+*.tmp
+/temp/

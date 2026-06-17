@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Process Analyzer — 使用概览</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans SC', -apple-system, 'Microsoft YaHei', sans-serif;
+    background: #f0f4f8;
+    color: #1a2332;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .page {
+    max-width: 1000px;
+    width: 100%;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, #1F4E79 0%, #2E75B6 100%);
+    color: white;
+    padding: 32px 40px 28px;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 40px; right: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+    border-radius: 2px;
+  }
+  .header h1 {
+    font-size: 26px; font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .header .tagline {
+    font-size: 13px; opacity: 0.85;
+    font-weight: 300;
+  }
+  .header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 2px 14px;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  /* ── Grid Layout ── */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  /* ── Section Card ── */
+  .section {
+    padding: 20px 24px;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .section:nth-last-child(-n+2) { border-bottom: none; }
+  .section:nth-child(odd) { border-right: 1px solid #eef2f6; }
+
+  .section-title {
+    font-size: 13px; font-weight: 700;
+    color: #1F4E79;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title .icon {
+    width: 22px; height: 22px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .icon-bg-blue { background: #d6e4f0; }
+  .icon-bg-green { background: #d9f2d9; }
+  .icon-bg-amber { background: #fff2cc; }
+  .icon-bg-purple { background: #e2d9f3; }
+  .icon-bg-red { background: #fce4ec; }
+
+  .content { font-size: 13px; line-height: 1.7; color: #2c3e4f; }
+  .content strong { color: #1a2332; }
+
+  /* ── Tag / Chip ── */
+  .tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin: 2px 3px;
+  }
+  .tag-blue { background: #d6e4f0; color: #1F4E79; }
+  .tag-green { background: #d9f2d9; color: #1a6b1a; }
+  .tag-amber { background: #fff2cc; color: #8a6d00; }
+
+  /* ── Flow Steps ── */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 2px;
+    margin-top: 6px;
+  }
+  .step {
+    background: #f0f4f8;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #1F4E79;
+  }
+  .arrow { font-size: 14px; color: #2E75B6; font-weight: 300; padding: 0 2px; }
+
+  /* ── Deliverables ── */
+  .deliv {
+    display: flex; gap: 10px; margin-top: 6px;
+  }
+  .deliv-item {
+    flex: 1;
+    background: #f8fafc;
+    border: 1px solid #e8ecf0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .deliv-item .ext { font-size: 20px; font-weight: 700; }
+  .deliv-item .ext.xlsx { color: #1f7e3a; }
+  .deliv-item .ext.pdf { color: #c0392b; }
+  .deliv-item .desc { font-size: 10px; color: #5a6b7c; margin-top: 2px; }
+
+  /* ── Footer ── */
+  .footer {
+    background: #1a2332;
+    color: rgba(255,255,255,0.6);
+    padding: 14px 40px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer strong { color: white; }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .section:nth-child(odd) { border-right: none; }
+    .deliv { flex-direction: column; }
+    .header { padding: 24px 20px 20px; }
+    .section { padding: 16px 20px; }
+    .footer { flex-direction: column; gap: 6px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <div class="header">
+    <h1>AI Process Analyzer</h1>
+    <div class="tagline">企业级流程AI适配性分析工程师 — 基于 AI First 原则 + Agent 蓝图设计方法论</div>
+    <span class="badge">v2.0 · Claude Code Skill</span>
+  </div>
+
+  <!-- ═══ GRID ═══ -->
+  <div class="grid">
+
+    <!-- 目的 -->
+    <div class="section">
+      <div class="section-title"><span class="icon icon-bg-blue">🎯</span> 目的</div>
+      <div class="content">
+        对企业 L4/L5 级业务流程进行系统性 AI 适配性评估，识别每个活动节点的 AI 介入机会与深度，<strong>最终输出完整的 AI 赋能转型方案</strong>，包括流程分解、适配性评分、能力映射、Agent 蓝图设计、实施路线图、落地行动计划。
+      </div>
+    </div>
+
+    <!-- 价值 -->
+    <div class="section">
+      <div class="section-title"><span class="icon icon-bg-green">💎</span> 价值</div>
+      <div class="content">
+        <strong>看得清：</strong>定量评估每个节点 AI 适配性（六维度评分）<br>
+        <strong>算得明：</strong>投入产出测算（年节省人天、ROI）+ 人天估算标准<br>
+        <strong>落得下：</strong>双轨并行路线图 + 五类 Agent 蓝图 + 数据治理工作包<br>
+        <strong>管得住：</strong>人机责任矩阵 + 风险等级 + 持续优化机制
+      </div>
+    </div>
+
+    <!-- 输入 -->
+    <div class="section">
+      <div class="section-title"><span class="icon icon-bg-amber">📥</span> 输入</div>
+      <div class="content">
+        <strong>流程说明书</strong>（.docx · L4/L5 级）
+        <div style="margin-top:4px;">
+          <span class="tag tag-blue">L4：泳道图 + 活动表</span>
+          <span class="tag tag-blue">L5：节点 + 角色 + 输入输出 + KCP</span>
+        </div>
+        <div style="margin-top:8px; font-size:12px; color:#5a6b7c;">
+          模板参考：<code>templates/template_process.docx</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- 输出 -->
+    <div class="section">
+      <div class="section-title"><span class="icon icon-bg-purple">📤</span> 输出</div>
+      <div class="deliv">
+        <div class="deliv-item">
+          <div class="ext xlsx">.xlsx</div>
+          <div class="desc">7 个 Sheet<br>总览·能力映射·路线图<br>数据就绪度·ROI·落地计划·人天标准</div>
+        </div>
+        <div class="deliv-item">
+          <div class="ext pdf">.pdf</div>
+          <div class="desc">11 章 + 5 附录<br>含 Agent 蓝图设计<br>逐节点分析·路线图·持续优化</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 使用方式 -->
+    <div class="section" style="grid-column: 1 / -1; border-right: none;">
+      <div class="section-title"><span class="icon icon-bg-red">🚀</span> 使用方法</div>
+      <div class="content">
+        <strong>方式一：Claude Code 对话调用（推荐）</strong>
+        <div style="margin-top:4px;">
+          <span class="tag tag-green">/ai-process-analyzer</span>
+          <span style="margin-left:6px;font-size:12px;">分析这份流程文档的 AI 适配性</span>
+        </div>
+
+        <div style="margin-top:12px;"><strong>方式二：命令行脚本</strong></div>
+        <code style="display:block;background:#f0f4f8;padding:6px 10px;border-radius:6px;font-size:12px;margin-top:4px;">
+          python scripts/generate_report.py ./流程说明书.docx "企业名称"
+        </code>
+
+        <div style="margin-top:12px;"><strong>方式三：模板快速上手</strong></div>
+        <code style="display:block;background:#f0f4f8;padding:6px 10px;border-radius:6px;font-size:12px;margin-top:4px;">
+          python scripts/generate_report.py templates/template_process.docx "A公司"
+        </code>
+      </div>
+    </div>
+
+    <!-- 操作路径 -->
+    <div class="section" style="grid-column: 1 / -1; border-right: none;">
+      <div class="section-title"><span class="icon icon-bg-blue">🗺️</span> 操作路径（端到端工作流）</div>
+      <div class="flow">
+        <span class="step">① 读取流程 DOCX</span>
+        <span class="arrow">→</span>
+        <span class="step">② L1-L5 分层</span>
+        <span class="arrow">→</span>
+        <span class="step">③ 三维度初筛</span>
+        <span class="arrow">→</span>
+        <span class="step">④ 六维度评分</span>
+        <span class="arrow">→</span>
+        <span class="step">⑤ AI 能力映射</span>
+        <span class="arrow">→</span>
+        <span class="step">⑥ Agent 蓝图设计</span>
+        <span class="arrow">→</span>
+        <span class="step">⑦ 路线图规划</span>
+        <span class="arrow">→</span>
+        <span class="step">⑧ 数据就绪评估</span>
+        <span class="arrow">→</span>
+        <span class="step">⑨ ROI 测算</span>
+        <span class="arrow">→</span>
+        <span class="step">⑩ 落地计划</span>
+        <span class="arrow">→</span>
+        <span class="step">⑪ PDF 报告</span>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    <span><strong>templates/</strong> template_process.docx · template_analysis.xlsx · template_report.pdf</span>
+    <span><strong>reference/</strong> 人天估算标准.md · skill_overview.html</span>
+  </div>
+
+</div>
+</body>
+</html>
